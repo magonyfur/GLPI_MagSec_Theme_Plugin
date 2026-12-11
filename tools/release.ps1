@@ -7,9 +7,10 @@
     1. Checks the version: it must be the one in setup.php and have an entry
        in plugin.xml.
     2. Builds dist\glpi-magsec-<version>.tar.bz2 and .zip from the committed
-       files. Each archive holds a single "magsec" folder, as GLPI and its
-       marketplace expect. Files marked export-ignore in .gitattributes
-       (docs, tools, plugin.xml) are left out.
+       files. The .tar.bz2 holds a single "magsec" folder: GLPI's marketplace
+       unpacks it into its own folder and looks for magsec\setup.php. The
+       .zip has the files at its root. Files marked export-ignore in
+       .gitattributes (docs, tools, plugin.xml) are left out of both.
     3. Unless -BuildOnly is given: creates the tag <version>, pushes it, and
        creates the GitHub release with both archives attached.
 
@@ -175,7 +176,9 @@ foreach ($file in @($zip, $tar, $bz2)) {
     if (Test-Path $file) { Remove-Item -Force $file }
 }
 
-Invoke-Tool git archive --format=zip "--prefix=$PluginKey/" -o $zip HEAD
+# .zip: files at the root of the archive.
+Invoke-Tool git archive --format=zip -o $zip HEAD
+# .tar.bz2: everything in a "magsec" folder, which the marketplace needs.
 Invoke-Tool git archive --format=tar "--prefix=$PluginKey/" -o $tar HEAD
 
 # bzip2 the tar. Windows' own tar.exe (bsdtar) can copy one archive into

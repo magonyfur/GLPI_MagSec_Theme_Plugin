@@ -45,6 +45,8 @@ A GLPI plugin that gives the whole site a galaxy and furry themed look:
 
 3. Reload the page.
 
+From a release instead: the `.tar.bz2` unpacks to a `magsec` folder, so unpack it inside `plugins`. The `.zip` has the files at its root, so first create `plugins/magsec` and unpack it in there.
+
 ## Settings
 
 Open **Setup > Plugins** and click the plugin's name (or its settings icon). You need the right to update the general configuration.
@@ -83,7 +85,7 @@ The settings apply to everyone. On top of them:
 
 The script checks that `setup.php` and `plugin.xml` agree on the version, that everything is committed and pushed, and that the tag doesn't exist yet. It then:
 
-- builds `dist\glpi-magsec-<version>.tar.bz2` and `.zip`, each holding one `magsec` folder;
+- builds `dist\glpi-magsec-<version>.tar.bz2`, holding one `magsec` folder as GLPI's marketplace requires, and `dist\glpi-magsec-<version>.zip`, with the files at its root;
 - creates and pushes the tag `<version>`;
 - creates the GitHub release with both archives attached.
 
