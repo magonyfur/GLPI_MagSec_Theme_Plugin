@@ -1,0 +1,1188 @@
+/*!
+ * MagSec Galaxy Theme for GLPI
+ * A galaxy and furry themed look: deep-space chrome, starlight glass panels,
+ * paw prints and Nova the space fox.
+ */
+
+/* ------------------------------------------------------------------------
+ * 1. Palette
+ * --------------------------------------------------------------------- */
+:root {
+    --magsec-space-0: #04010d;
+    --magsec-space-1: #0c0526;
+    --magsec-space-2: #1a0b44;
+    --magsec-space-3: #2a1166;
+    --magsec-violet: #7b2ff7;
+    --magsec-violet-rgb: 123, 47, 247;
+    --magsec-violet-dark: #5a19c9;
+    --magsec-magenta: #e13cc4;
+    --magsec-pink: #ff8fd8;
+    --magsec-cyan: #22d3ee;
+    --magsec-gold: #ffd166;
+    --magsec-ink: #24124d;
+    --magsec-ink-soft: #5b4a86;
+    --magsec-star: #f3eeff;
+
+    /* Content panels: starlight glass over the galaxy. */
+    --magsec-panel-alpha: 0.92;
+    --magsec-panel-rgb: 252, 250, 255;
+    --magsec-panel: rgba(var(--magsec-panel-rgb), var(--magsec-panel-alpha));
+    --magsec-panel-solid: rgb(var(--magsec-panel-rgb));
+    --magsec-panel-border: rgba(var(--magsec-violet-rgb), 0.18);
+    --magsec-panel-shadow: 0 8px 32px rgba(10, 2, 40, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    --magsec-text: #24124d;
+    --magsec-muted: #6b5d93;
+    --magsec-hover: rgba(var(--magsec-violet-rgb), 0.07);
+    --magsec-table-head: rgba(var(--magsec-violet-rgb), 0.09);
+
+    --magsec-gradient: linear-gradient(135deg, var(--magsec-violet) 0%, var(--magsec-magenta) 100%);
+    --magsec-gradient-soft: linear-gradient(135deg, rgba(123, 47, 247, 0.16) 0%, rgba(225, 60, 196, 0.16) 100%);
+    --magsec-glow: 0 0 0 3px rgba(var(--magsec-violet-rgb), 0.25), 0 0 18px rgba(225, 60, 196, 0.35);
+    --magsec-radius: 14px;
+
+    --magsec-paw: url("../pics/paw.svg");
+
+    /* Tabler (GLPI's UI kit) variables. */
+    --tblr-primary: #7b2ff7;
+    --tblr-primary-rgb: 123, 47, 247;
+    --tblr-primary-fg: #ffffff;
+    --tblr-purple: #9b4dff;
+    --tblr-pink: #e13cc4;
+    --tblr-cyan: #22d3ee;
+    --tblr-border-radius: 10px;
+    --tblr-link-color: #6a22e0;
+    --tblr-link-hover-color: #c02aa6;
+}
+
+/* Dark GLPI palettes (GLPI 11 marks them; the script marks them on GLPI 10):
+ * panels become deep-space glass instead of starlight glass. */
+:root[data-glpi-theme-dark="1"],
+:root.magsec-dark {
+    --magsec-panel-rgb: 22, 12, 52;
+    --magsec-panel-border: rgba(180, 140, 255, 0.22);
+    --magsec-text: #ece6ff;
+    --magsec-muted: #b3a6dc;
+    --magsec-hover: rgba(180, 140, 255, 0.1);
+    --magsec-table-head: rgba(180, 140, 255, 0.12);
+    --tblr-link-color: #c9a8ff;
+    --tblr-link-hover-color: #ff9ee6;
+}
+
+::selection {
+    background: rgba(225, 60, 196, 0.35);
+    color: inherit;
+}
+
+/* ------------------------------------------------------------------------
+ * 2. The sky
+ * --------------------------------------------------------------------- */
+html {
+    background-color: var(--magsec-space-1);
+    background-image:
+        radial-gradient(ellipse 60% 45% at 85% 10%, rgba(225, 60, 196, 0.32) 0%, transparent 70%),
+        radial-gradient(ellipse 55% 50% at 10% 85%, rgba(34, 211, 238, 0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 70% 60% at 50% 45%, rgba(123, 47, 247, 0.38) 0%, transparent 75%),
+        radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 72% 66%, #fff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 33% 77%, #ffe9fb 50%, transparent 51%),
+        radial-gradient(1px 1px at 88% 34%, #dff9ff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 52% 12%, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 6% 52%, #fff 50%, transparent 51%),
+        linear-gradient(160deg, var(--magsec-space-0) 0%, var(--magsec-space-2) 55%, var(--magsec-space-1) 100%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    min-height: 100%;
+}
+
+body,
+body.welcome-anonymous,
+.page,
+.page-wrapper,
+.page-body {
+    background: transparent !important;
+}
+
+/* Canvas the script draws stars on: behind all content. */
+#magsec-sky {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ------------------------------------------------------------------------
+ * 3. Logo
+ * --------------------------------------------------------------------- */
+.page .glpi-logo {
+    background: url("../pics/logo.svg") no-repeat left center !important;
+    background-size: contain !important;
+    width: 150px !important;
+    height: 48px !important;
+    filter: drop-shadow(0 0 10px rgba(225, 60, 196, 0.45));
+}
+
+body.navbar-collapsed .navbar-brand .glpi-logo,
+.page .topbar .glpi-logo {
+    background-image: url("../pics/logo-mark.svg") !important;
+    width: 44px !important;
+    height: 44px !important;
+}
+
+.page-anonymous .glpi-logo {
+    content: url("../pics/logo-login.svg") !important;
+    width: 130px !important;
+    height: 179px !important;
+    filter: drop-shadow(0 0 22px rgba(225, 60, 196, 0.55));
+    animation: magsec-float 6s ease-in-out infinite;
+}
+
+/* ------------------------------------------------------------------------
+ * 4. Side menu
+ * --------------------------------------------------------------------- */
+aside.sidebar,
+aside.navbar-vertical {
+    background:
+        radial-gradient(circle at 20% 0%, rgba(225, 60, 196, 0.28), transparent 45%),
+        radial-gradient(circle at 80% 100%, rgba(34, 211, 238, 0.16), transparent 45%),
+        linear-gradient(180deg, rgba(20, 8, 56, 0.92), rgba(8, 3, 28, 0.94)) !important;
+    border-right: 1px solid rgba(180, 140, 255, 0.22) !important;
+    box-shadow: 4px 0 30px rgba(123, 47, 247, 0.25);
+    backdrop-filter: blur(6px);
+}
+
+aside.sidebar .navbar-brand {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+aside.sidebar #navbar-menu .nav-link,
+aside.sidebar .nav-link,
+aside.sidebar .menu-label,
+aside.sidebar .reduce-menu,
+aside.sidebar .navbar-nav .nav-link .nav-link-icon,
+aside.sidebar .dropdown-item {
+    color: #e4dcff !important;
+}
+
+aside.sidebar #navbar-menu .nav-link {
+    border-radius: 12px;
+    margin: 2px 8px;
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+aside.sidebar #navbar-menu .nav-link:hover,
+aside.sidebar #navbar-menu .nav-link:focus-visible,
+aside.sidebar .dropdown-item:hover {
+    background: rgba(180, 140, 255, 0.16) !important;
+    color: #ffffff !important;
+}
+
+aside.sidebar #navbar-menu .nav-link:hover .nav-link-icon,
+aside.sidebar #navbar-menu .nav-item.active > .nav-link .nav-link-icon,
+aside.sidebar #navbar-menu .nav-link.active .nav-link-icon {
+    color: var(--magsec-gold) !important;
+    filter: drop-shadow(0 0 6px rgba(255, 209, 102, 0.7));
+}
+
+aside.sidebar #navbar-menu .nav-item.active > .nav-link,
+aside.sidebar #navbar-menu .nav-link.active,
+aside.sidebar #navbar-menu .nav-link.show {
+    background: var(--magsec-gradient) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 18px rgba(225, 60, 196, 0.45);
+}
+
+aside.sidebar .dropdown-menu {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+aside.sidebar .dropdown-menu .dropdown-item {
+    border-radius: 10px;
+    margin: 1px 8px;
+}
+
+aside.sidebar .dropdown-menu .dropdown-item.active,
+aside.sidebar .dropdown-menu .dropdown-item:active {
+    background: rgba(255, 143, 216, 0.22) !important;
+    color: #fff !important;
+}
+
+/* Collapsed menu: its fly-out panels float over the page. */
+body.navbar-collapsed aside.sidebar .dropdown-menu {
+    background: rgba(20, 8, 56, 0.97) !important;
+    border: 1px solid rgba(180, 140, 255, 0.3) !important;
+    box-shadow: 0 10px 40px rgba(4, 1, 13, 0.6) !important;
+    border-radius: var(--magsec-radius);
+}
+
+aside.sidebar .dropdown-header,
+aside.sidebar .dropdown-menu-columns .dropdown-header {
+    color: var(--magsec-pink) !important;
+}
+
+aside.sidebar .btn-ghost-secondary,
+aside.sidebar .reduce-menu {
+    color: #cbbcff !important;
+}
+
+aside.sidebar .btn-ghost-secondary:hover {
+    background: rgba(180, 140, 255, 0.16) !important;
+    color: #fff !important;
+}
+
+/* ------------------------------------------------------------------------
+ * 5. Top bar and secondary bar
+ * --------------------------------------------------------------------- */
+.page header.navbar,
+.page .secondary-bar,
+.page header.topbar {
+    background: linear-gradient(90deg, rgba(20, 8, 56, 0.82), rgba(42, 17, 102, 0.78)) !important;
+    border-bottom: 1px solid rgba(180, 140, 255, 0.22) !important;
+    backdrop-filter: blur(10px) saturate(140%);
+    box-shadow: 0 4px 24px rgba(4, 1, 13, 0.35) !important;
+}
+
+.page header.navbar,
+.page header.navbar .nav-link,
+.page header.navbar .navbar-nav .nav-link,
+.page header.navbar .breadcrumb,
+.page header.navbar .breadcrumb-item,
+.page header.navbar .breadcrumb-item a,
+.page header.navbar .text-muted,
+.page header.navbar .text-secondary,
+.page header.navbar .user-menu small,
+.page header.navbar .user-menu .small,
+.page header.navbar .btn-ghost-secondary,
+.page header.navbar .btn-outline-secondary,
+.page header.navbar .btn-icon,
+.page .secondary-bar,
+.page .secondary-bar .nav-link,
+.page .secondary-bar .btn-ghost-secondary,
+.page .secondary-bar .breadcrumb-item a,
+.page .secondary-bar .breadcrumb-item {
+    color: #ece6ff !important;
+}
+
+.page header.navbar .breadcrumb-item.active,
+.page header.navbar .breadcrumb-item:last-child a,
+.page .secondary-bar .breadcrumb-item:last-child a {
+    color: #ffffff !important;
+    font-weight: 600;
+    text-shadow: 0 0 12px rgba(225, 60, 196, 0.6);
+}
+
+.page header.navbar .btn-ghost-secondary:hover,
+.page header.navbar .btn-outline-secondary:hover,
+.page header.navbar .nav-link:hover,
+.page .secondary-bar .btn-ghost-secondary:hover {
+    background: rgba(180, 140, 255, 0.18) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+}
+
+.page header.navbar .btn-outline-secondary {
+    border-color: rgba(180, 140, 255, 0.35) !important;
+    background: transparent !important;
+}
+
+/* Breadcrumb separators become tiny paw prints. */
+.page header.navbar .breadcrumb-item + .breadcrumb-item::before,
+.page .secondary-bar .breadcrumb-item + .breadcrumb-item::before {
+    content: "" !important;
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    margin: 0 0.45em 0 0.1em;
+    vertical-align: -0.05em;
+    background: var(--magsec-pink);
+    -webkit-mask: var(--magsec-paw) center / contain no-repeat;
+    mask: var(--magsec-paw) center / contain no-repeat;
+    opacity: 0.85;
+    transform: rotate(90deg);
+}
+
+/* Global search box. */
+.page header.navbar .form-control,
+.page header.navbar .input-group-text,
+.page header.navbar .input-icon .form-control,
+.page .secondary-bar .form-control {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(180, 140, 255, 0.35) !important;
+    color: #ffffff !important;
+}
+
+.page header.navbar .form-control::placeholder,
+.page .secondary-bar .form-control::placeholder {
+    color: rgba(236, 230, 255, 0.65) !important;
+}
+
+.page header.navbar .input-icon-addon,
+.page header.navbar .input-icon-addon i {
+    color: #cbbcff !important;
+}
+
+.page header.navbar .form-control:focus {
+    background: rgba(255, 255, 255, 0.16) !important;
+    box-shadow: var(--magsec-glow) !important;
+}
+
+/* Fox ears on the user's avatar. */
+.user-menu .user-menu-dropdown-toggle .avatar {
+    position: relative;
+    overflow: visible !important;
+    box-shadow: 0 0 0 2px var(--magsec-pink), 0 0 14px rgba(225, 60, 196, 0.6);
+}
+
+.user-menu .user-menu-dropdown-toggle .avatar::before,
+.user-menu .user-menu-dropdown-toggle .avatar::after {
+    content: "";
+    position: absolute;
+    top: -7px;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 11px solid var(--magsec-pink);
+    pointer-events: none;
+    transition: transform 0.3s ease;
+}
+
+.user-menu .user-menu-dropdown-toggle .avatar::before {
+    left: -1px;
+    transform: rotate(-24deg);
+}
+
+.user-menu .user-menu-dropdown-toggle .avatar::after {
+    right: -1px;
+    transform: rotate(24deg);
+}
+
+.user-menu .user-menu-dropdown-toggle:hover .avatar::before {
+    transform: rotate(-36deg) translateY(-1px);
+}
+
+.user-menu .user-menu-dropdown-toggle:hover .avatar::after {
+    transform: rotate(36deg) translateY(-1px);
+}
+
+/* ------------------------------------------------------------------------
+ * 6. Content panels
+ * --------------------------------------------------------------------- */
+/* Dashboard widgets bring their own colours and keep them. */
+.page-body .card:not(.grid-stack-item-content > .card),
+.page-body .search-card,
+.page-body .itil-timeline,
+.modal-content,
+.page-body .accordion-item {
+    background-color: var(--magsec-panel) !important;
+    color: var(--magsec-text);
+    border: 1px solid var(--magsec-panel-border) !important;
+    border-radius: var(--magsec-radius) !important;
+    box-shadow: var(--magsec-panel-shadow);
+    backdrop-filter: blur(14px) saturate(130%);
+}
+
+/* No double glass for cards nested in cards. */
+.page-body .card .card:not(.grid-stack-item-content > .card),
+.modal-content .card {
+    background-color: transparent !important;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+.page-body .card-header,
+.modal-header {
+    background: linear-gradient(90deg, rgba(123, 47, 247, 0.1), rgba(225, 60, 196, 0.06) 60%, transparent) !important;
+    border-bottom: 1px solid var(--magsec-panel-border) !important;
+    border-top-left-radius: var(--magsec-radius) !important;
+    border-top-right-radius: var(--magsec-radius) !important;
+    color: var(--magsec-text);
+}
+
+.page-body .card-footer,
+.modal-footer {
+    background: transparent !important;
+    border-top: 1px solid var(--magsec-panel-border) !important;
+}
+
+.page-body .card-title,
+.page-body .card-header h1,
+.page-body .card-header h2,
+.page-body .card-header h3,
+.page-body .card-header h4,
+.modal-title {
+    color: var(--magsec-text);
+    font-weight: 700;
+}
+
+.page-body .text-muted,
+.modal-content .text-muted {
+    color: var(--magsec-muted) !important;
+}
+
+/* Main item form header (the title above an item's tabs). */
+.page-body .navigationheader,
+.page-body .form-header,
+.page-body .card .card-header.main-header {
+    background: var(--magsec-gradient) !important;
+    color: #fff !important;
+}
+
+/* Things that sit directly on the sky need light text. */
+.page-body > main > .container-fluid > h1,
+.page-body > main > h1,
+.page-body > main > h2,
+.page-body .center > h1,
+.page-body .center > h2,
+.page-body .center > h3 {
+    color: #fff;
+    text-shadow: 0 0 16px rgba(225, 60, 196, 0.6);
+}
+
+/* ------------------------------------------------------------------------
+ * 7. Tabs
+ * --------------------------------------------------------------------- */
+.page-body .nav-tabs {
+    border-color: var(--magsec-panel-border) !important;
+}
+
+.page-body .nav-tabs .nav-link {
+    color: var(--magsec-muted);
+    border-radius: 10px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.page-body .nav-tabs .nav-link:hover {
+    background: var(--magsec-hover) !important;
+    color: var(--magsec-text);
+}
+
+.page-body .nav-tabs .nav-link.active,
+.page-body .nav-tabs .nav-item.show .nav-link {
+    background: var(--magsec-gradient) !important;
+    color: #fff !important;
+    border-color: transparent !important;
+    box-shadow: 0 4px 14px rgba(225, 60, 196, 0.35);
+}
+
+.page-body .nav-tabs .nav-link.active .badge,
+.page-body .nav-tabs .nav-link.active i {
+    color: #fff !important;
+}
+
+/* Vertical tabs of an item: give them their own glass column. */
+.page-body .tab-content {
+    background: transparent;
+}
+
+/* ------------------------------------------------------------------------
+ * 8. Tables and search results
+ * --------------------------------------------------------------------- */
+.page-body .table,
+.modal-content .table {
+    --tblr-table-bg: transparent;
+    --tblr-table-hover-bg: var(--magsec-hover);
+    --tblr-table-striped-bg: rgba(var(--magsec-violet-rgb), 0.035);
+    color: var(--magsec-text);
+    border-color: var(--magsec-panel-border);
+}
+
+.page-body .table > :not(caption) > * > * {
+    border-bottom-color: var(--magsec-panel-border);
+}
+
+.page-body .table thead th,
+.page-body .table thead td,
+.page-body .search-results thead th,
+.page-body table.tab_cadre_fixehov th,
+.page-body table.tab_cadre_fixe th,
+.page-body table.tab_cadre th {
+    background: var(--magsec-table-head) !important;
+    color: var(--magsec-text) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.72rem;
+}
+
+.page-body .table thead th a,
+.page-body .search-results thead th a {
+    color: inherit !important;
+}
+
+.page-body .table-hover > tbody > tr:hover > *,
+.page-body .search-results tbody tr:hover > *,
+.page-body table.tab_cadre_fixehov tr:hover > td {
+    background-color: var(--magsec-hover) !important;
+}
+
+.page-body table.tab_cadre_fixe,
+.page-body table.tab_cadre_fixehov,
+.page-body table.tab_cadre {
+    background: transparent !important;
+    color: var(--magsec-text);
+}
+
+.page-body table.tab_cadre_fixe td,
+.page-body table.tab_cadre_fixehov td,
+.page-body table.tab_cadre td,
+.page-body .tab_bg_1,
+.page-body .tab_bg_2,
+.page-body .tab_bg_3,
+.page-body .tab_bg_4 {
+    background-color: transparent !important;
+    border-color: var(--magsec-panel-border) !important;
+}
+
+/* ------------------------------------------------------------------------
+ * 9. Buttons
+ * --------------------------------------------------------------------- */
+.btn-primary,
+.btn.btn-primary,
+.page-body .btn-primary,
+.modal-content .btn-primary {
+    background: var(--magsec-gradient) !important;
+    border-color: transparent !important;
+    color: #fff !important;
+    box-shadow: 0 4px 14px rgba(123, 47, 247, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+    filter: brightness(1.1);
+    box-shadow: 0 6px 22px rgba(225, 60, 196, 0.5);
+    transform: translateY(-1px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-outline-primary,
+.btn-ghost-primary {
+    color: var(--magsec-violet) !important;
+    border-color: rgba(var(--magsec-violet-rgb), 0.5) !important;
+}
+
+.btn-outline-primary:hover,
+.btn-ghost-primary:hover {
+    background: var(--magsec-gradient) !important;
+    color: #fff !important;
+    border-color: transparent !important;
+}
+
+.page-body .btn-secondary,
+.page-body .btn-outline-secondary,
+.modal-content .btn-outline-secondary {
+    border-color: rgba(var(--magsec-violet-rgb), 0.28) !important;
+}
+
+.page-body .btn-outline-secondary:hover,
+.page-body .btn-ghost-secondary:hover {
+    background: var(--magsec-hover) !important;
+    color: var(--magsec-text) !important;
+}
+
+.btn {
+    border-radius: 10px;
+}
+
+.btn:focus-visible,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus,
+.select2-container--focus .select2-selection,
+.select2-container--open .select2-selection {
+    border-color: var(--magsec-violet) !important;
+    box-shadow: var(--magsec-glow) !important;
+}
+
+/* ------------------------------------------------------------------------
+ * 10. Form controls
+ * --------------------------------------------------------------------- */
+.form-check-input:checked {
+    background-color: var(--magsec-violet) !important;
+    border-color: var(--magsec-violet) !important;
+}
+
+.form-switch .form-check-input:checked {
+    background-color: var(--magsec-magenta) !important;
+    border-color: var(--magsec-magenta) !important;
+}
+
+.form-range::-webkit-slider-thumb {
+    background: var(--magsec-gradient);
+}
+
+.form-range::-moz-range-thumb {
+    background: var(--magsec-violet);
+}
+
+.progress-bar,
+.bg-primary {
+    background: var(--magsec-gradient) !important;
+}
+
+.text-primary {
+    color: var(--magsec-violet) !important;
+}
+
+.page-body a:not(.btn):not(.nav-link):not(.dropdown-item):not(.badge) {
+    color: var(--tblr-link-color);
+}
+
+.page-body a:not(.btn):not(.nav-link):not(.dropdown-item):not(.badge):hover {
+    color: var(--tblr-link-hover-color);
+}
+
+/* ------------------------------------------------------------------------
+ * 11. Menus, pop-ups, alerts and badges
+ * --------------------------------------------------------------------- */
+.page header .dropdown-menu,
+.page-body .dropdown-menu,
+body > .dropdown-menu,
+.select2-dropdown {
+    border: 1px solid var(--magsec-panel-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 12px 40px rgba(10, 2, 40, 0.35) !important;
+}
+
+.page header .dropdown-menu .dropdown-item:hover,
+.page-body .dropdown-menu .dropdown-item:hover {
+    background: var(--magsec-hover) !important;
+}
+
+.page header .dropdown-menu .dropdown-header {
+    color: var(--magsec-violet);
+    font-weight: 700;
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected],
+.select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
+    background: var(--magsec-gradient) !important;
+    color: #fff !important;
+}
+
+.modal-backdrop.show {
+    background: radial-gradient(circle at 50% 40%, var(--magsec-space-2), var(--magsec-space-0));
+    opacity: 0.75;
+}
+
+.page-body .alert {
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+.badge.bg-primary,
+.badge.bg-purple {
+    background: var(--magsec-gradient) !important;
+}
+
+/* Toast messages after an action. */
+.toast-container .toast {
+    border-radius: 12px;
+    border: 1px solid var(--magsec-panel-border);
+    box-shadow: 0 10px 34px rgba(10, 2, 40, 0.45);
+}
+
+/* ------------------------------------------------------------------------
+ * 12. Dashboard
+ * --------------------------------------------------------------------- */
+.page-body .dashboard .grid-stack-item-content,
+.page-body .dashboard .grid-stack-item-content > .card {
+    border-radius: var(--magsec-radius) !important;
+}
+
+.page-body .dashboard .grid-stack-item-content > .card {
+    border: 0 !important;
+    box-shadow: 0 6px 22px rgba(10, 2, 40, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.page-body .dashboard .grid-stack-item-content > .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(123, 47, 247, 0.45);
+}
+
+.page-body .dashboard-toolbar,
+.page-body .dashboard .toolbar {
+    color: #ece6ff;
+}
+
+.page-body .dashboard .card.big-number,
+.page-body .dashboard .card.multiple-numbers {
+    backdrop-filter: none;
+}
+
+/* ------------------------------------------------------------------------
+ * 13. Footer and scrollbars
+ * --------------------------------------------------------------------- */
+.page .footer,
+.page footer {
+    background: transparent !important;
+    border-top: 1px solid rgba(180, 140, 255, 0.18) !important;
+    color: rgba(236, 230, 255, 0.75) !important;
+}
+
+.page .footer a,
+.page footer a {
+    color: var(--magsec-pink) !important;
+}
+
+* {
+    scrollbar-color: rgba(180, 140, 255, 0.55) transparent;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--magsec-violet), var(--magsec-magenta));
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+/* ------------------------------------------------------------------------
+ * 14. Login and other pages shown before login
+ * --------------------------------------------------------------------- */
+body.welcome-anonymous {
+    color: #ece6ff;
+}
+
+.page-anonymous .card {
+    background: rgba(20, 8, 56, 0.72) !important;
+    border: 1px solid rgba(180, 140, 255, 0.35) !important;
+    border-radius: 22px !important;
+    box-shadow:
+        0 20px 60px rgba(4, 1, 13, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+        0 0 60px rgba(123, 47, 247, 0.35) !important;
+    backdrop-filter: blur(16px) saturate(140%);
+    color: #ece6ff;
+}
+
+.page-anonymous .card-header,
+.page-anonymous .card-header h2,
+.page-anonymous h1,
+.page-anonymous h2,
+.page-anonymous h3 {
+    background: transparent !important;
+    border: 0 !important;
+    color: #ffffff !important;
+    text-shadow: 0 0 18px rgba(225, 60, 196, 0.7);
+}
+
+.page-anonymous .form-label,
+.page-anonymous .form-check-label,
+.page-anonymous .form-label-description a,
+.page-anonymous label {
+    color: #e4dcff !important;
+}
+
+.page-anonymous .form-label-description a,
+.page-anonymous a {
+    color: var(--magsec-pink) !important;
+}
+
+.page-anonymous .text-muted,
+.page-anonymous .copyright,
+.page-anonymous .text-center.text-muted {
+    color: rgba(228, 220, 255, 0.7) !important;
+}
+
+.page-anonymous .form-control,
+.page-anonymous .form-select,
+.page-anonymous .select2-container .select2-selection {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(180, 140, 255, 0.4) !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+}
+
+.page-anonymous .select2-container .select2-selection__rendered {
+    color: #ffffff !important;
+}
+
+.page-anonymous .form-control:focus {
+    background-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.page-anonymous .btn-primary {
+    width: 100%;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.page-anonymous .alert {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #fff !important;
+}
+
+/* ------------------------------------------------------------------------
+ * 15. Effects drawn by the script
+ * --------------------------------------------------------------------- */
+.magsec-paw-float,
+.magsec-click-paw,
+.magsec-comet {
+    position: fixed;
+    pointer-events: none;
+    z-index: 2147483000;
+}
+
+.magsec-paw-float {
+    z-index: -1;
+    width: 34px;
+    height: 34px;
+    background: var(--magsec-pink);
+    -webkit-mask: var(--magsec-paw) center / contain no-repeat;
+    mask: var(--magsec-paw) center / contain no-repeat;
+    opacity: 0;
+    animation: magsec-paw-drift linear forwards;
+}
+
+.magsec-click-paw {
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    background: var(--magsec-pink);
+    -webkit-mask: var(--magsec-paw) center / contain no-repeat;
+    mask: var(--magsec-paw) center / contain no-repeat;
+    animation: magsec-pop 0.9s ease-out forwards;
+}
+
+.magsec-comet {
+    z-index: -1;
+    width: 160px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(255, 143, 216, 0.6) 30%, transparent);
+    filter: drop-shadow(0 0 6px #fff);
+    animation: magsec-comet 1.4s ease-in forwards;
+}
+
+/* Nova the space fox. */
+/* She peeks in from the right edge, clear of the action buttons GLPI puts
+ * in the bottom corner, and comes out when hovered or talking. */
+.magsec-nova {
+    position: fixed;
+    right: 0;
+    bottom: 34vh;
+    z-index: 1040;
+    width: 84px;
+    height: 84px;
+    cursor: pointer;
+    transform: translateX(42%) rotate(-12deg);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    filter: drop-shadow(0 6px 18px rgba(123, 47, 247, 0.55));
+    animation: magsec-float 5s ease-in-out infinite;
+}
+
+.magsec-nova:hover,
+.magsec-nova:focus-visible,
+.magsec-nova.magsec-talking {
+    transform: translateX(-14px) rotate(-4deg) scale(1.05);
+}
+
+.magsec-nova:focus-visible {
+    outline: 3px solid var(--magsec-cyan);
+    outline-offset: 4px;
+    border-radius: 50%;
+}
+
+.magsec-nova svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.magsec-nova .magsec-nova-eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: magsec-blink 5s infinite;
+}
+
+.magsec-nova .magsec-nova-tail {
+    transform-box: view-box;
+    transform-origin: 86px 104px;
+    animation: magsec-wag 2.4s ease-in-out infinite;
+}
+
+.magsec-nova .magsec-nova-ear-l,
+.magsec-nova .magsec-nova-ear-r {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+}
+
+.magsec-nova:hover .magsec-nova-ear-l {
+    animation: magsec-ear-l 0.6s ease-in-out 2;
+}
+
+.magsec-nova:hover .magsec-nova-ear-r {
+    animation: magsec-ear-r 0.6s ease-in-out 2;
+}
+
+.magsec-nova.magsec-hidden {
+    transform: translateX(140%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.magsec-bubble {
+    position: fixed;
+    right: 24px;
+    bottom: calc(34vh + 96px);
+    z-index: 1041;
+    max-width: 260px;
+    padding: 0.75rem 2rem 0.75rem 0.9rem;
+    border-radius: 16px 16px 4px 16px;
+    background: rgba(20, 8, 56, 0.94);
+    border: 1px solid rgba(180, 140, 255, 0.45);
+    box-shadow: 0 10px 34px rgba(4, 1, 13, 0.55), 0 0 24px rgba(123, 47, 247, 0.4);
+    color: #f3eeff;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+    transform-origin: bottom right;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+}
+
+.magsec-bubble.magsec-show {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
+.magsec-bubble strong {
+    color: var(--magsec-pink);
+}
+
+.magsec-bubble-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.55rem;
+}
+
+.magsec-bubble button {
+    font: inherit;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid rgba(180, 140, 255, 0.5);
+    background: rgba(255, 255, 255, 0.06);
+    color: #f3eeff;
+    cursor: pointer;
+}
+
+.magsec-bubble button:hover,
+.magsec-bubble button:focus-visible {
+    background: var(--magsec-gradient);
+    border-color: transparent;
+    outline: none;
+}
+
+.magsec-bubble .magsec-bubble-close {
+    position: absolute;
+    top: 0.35rem;
+    right: 0.4rem;
+    border: 0;
+    background: transparent;
+    padding: 0.1rem 0.35rem;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+/* Per-browser switch for the effects: in the top bar, or in the corner on
+ * pages without one. */
+.magsec-toggle {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    align-self: center;
+    margin: 0 0.75rem 0 0;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(180, 140, 255, 0.45);
+    background: rgba(20, 8, 56, 0.6);
+    color: var(--magsec-gold);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.magsec-toggle.magsec-toggle-floating {
+    position: fixed;
+    left: 12px;
+    bottom: 12px;
+    z-index: 1039;
+    margin: 0;
+    opacity: 0.7;
+    backdrop-filter: blur(6px);
+}
+
+.magsec-toggle:hover,
+.magsec-toggle:focus-visible {
+    opacity: 1;
+    transform: rotate(18deg) scale(1.08);
+    box-shadow: 0 0 16px rgba(255, 209, 102, 0.6);
+    outline: none;
+}
+
+.magsec-toggle[data-magsec-on="0"] {
+    color: #8f83b5;
+}
+
+.magsec-bubble.magsec-toggle-menu {
+    right: 16px;
+    bottom: auto;
+    top: 64px;
+    border-radius: 16px 4px 16px 16px;
+    transform-origin: top right;
+}
+
+.magsec-bubble.magsec-toggle-menu.magsec-floating {
+    left: 12px;
+    right: auto;
+    top: auto;
+    bottom: 56px;
+    border-radius: 16px 16px 16px 4px;
+    transform-origin: bottom left;
+}
+
+.magsec-toggle-menu .magsec-bubble-actions {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Configuration page. */
+.magsec-config output.badge {
+    color: #fff !important;
+}
+
+/* Paw icon on the configuration page. */
+.magsec-config-paw {
+    display: inline-block;
+    width: 1.1em;
+    height: 1.1em;
+    vertical-align: -0.15em;
+    background: var(--magsec-gradient);
+    -webkit-mask: var(--magsec-paw) center / contain no-repeat;
+    mask: var(--magsec-paw) center / contain no-repeat;
+}
+
+/* ------------------------------------------------------------------------
+ * 16. Animations
+ * --------------------------------------------------------------------- */
+@keyframes magsec-float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -6px; }
+}
+
+@keyframes magsec-blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.1); }
+}
+
+@keyframes magsec-wag {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: rotate(10deg); }
+}
+
+@keyframes magsec-ear-l {
+    0%, 100% { transform: rotate(0); }
+    50% { transform: rotate(-14deg); }
+}
+
+@keyframes magsec-ear-r {
+    0%, 100% { transform: rotate(0); }
+    50% { transform: rotate(14deg); }
+}
+
+@keyframes magsec-pop {
+    0% { opacity: 1; transform: translate(0, 0) scale(0.4) rotate(var(--magsec-rot, 0deg)); }
+    60% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--magsec-dx, 0), var(--magsec-dy, -30px)) scale(1.1) rotate(var(--magsec-rot, 0deg)); }
+}
+
+@keyframes magsec-paw-drift {
+    0% { opacity: 0; transform: translate(0, 0) rotate(var(--magsec-rot, 0deg)); }
+    15% { opacity: var(--magsec-alpha, 0.16); }
+    85% { opacity: var(--magsec-alpha, 0.16); }
+    100% { opacity: 0; transform: translate(var(--magsec-dx, 60px), var(--magsec-dy, -120px)) rotate(var(--magsec-rot, 0deg)); }
+}
+
+@keyframes magsec-comet {
+    0% { opacity: 0; transform: translate(0, 0) rotate(var(--magsec-angle, 20deg)); }
+    10% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--magsec-dx, -600px), var(--magsec-dy, 260px)) rotate(var(--magsec-angle, 20deg)); }
+}
+
+/* ------------------------------------------------------------------------
+ * 17. Reduced motion, effects switched off, and printing
+ * --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .magsec-nova,
+    .magsec-nova *,
+    .page-anonymous .glpi-logo,
+    .btn-primary {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .magsec-paw-float,
+    .magsec-click-paw,
+    .magsec-comet {
+        display: none !important;
+    }
+}
+
+html.magsec-calm .magsec-nova,
+html.magsec-calm .magsec-nova *,
+html.magsec-calm .page-anonymous .glpi-logo {
+    animation: none !important;
+}
+
+@media print {
+    html {
+        background: #fff !important;
+    }
+
+    #magsec-sky,
+    .magsec-nova,
+    .magsec-bubble,
+    .magsec-toggle,
+    .magsec-paw-float,
+    .magsec-click-paw,
+    .magsec-comet {
+        display: none !important;
+    }
+
+    .page-body .card {
+        background: #fff !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+    }
+}
+
+/* Pages GLPI shows inside frames or modals keep a plain background. */
+html:has(body.iframed),
+html:has(body.in_modal) {
+    background: transparent !important;
+}

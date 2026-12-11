@@ -1,0 +1,21 @@
+/*!
+ * MagSec Galaxy Theme - optional paw cursor.
+ * Text fields keep the normal text cursor so typing stays easy.
+ */
+html,
+body {
+    cursor: url("../pics/cursor-paw.svg") 6 4, auto;
+}
+
+a,
+button,
+[role="button"],
+.btn,
+.nav-link,
+.dropdown-item,
+label[for],
+select,
+.select2-selection,
+.magsec-nova {
+    cursor: url("../pics/cursor-paw-pointer.svg") 6 4, pointer !important;
+}
