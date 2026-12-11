@@ -1,6 +1,6 @@
 <root>
    <name>MagSec Galaxy Theme</name>
-   <key>magsec</key>
+   <key>magsectheme</key>
    <state>stable</state>
    <logo>https://raw.githubusercontent.com/magonyfur/GLPI_MagSec_Theme_Plugin/main/docs/logo.png</logo>
    <description>
