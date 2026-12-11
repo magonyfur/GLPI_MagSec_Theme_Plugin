@@ -68,6 +68,39 @@ The settings apply to everyone. On top of them:
 - Anyone whose system asks for reduced motion gets no animation.
 - Printed pages have a plain white background and no effects.
 
+## Releasing a version (Windows)
+
+`tools/release.ps1` builds the archives, tags the version and creates the GitHub release. It needs [Git for Windows](https://git-scm.com/download/win), and for publishing the [GitHub CLI](https://cli.github.com) logged in with `gh auth login`.
+
+1. Set the version in `setup.php` (`PLUGIN_MAGSEC_VERSION`).
+2. Add a `<version>` entry to `plugin.xml` for each GLPI line it supports, with the download URL `https://github.com/magonyfur/GLPI_MagSec_Theme_Plugin/releases/download/<version>/glpi-magsec-<version>.tar.bz2`.
+3. Commit and push to `main`.
+4. From the repository folder, run:
+
+   ```bat
+   tools\release.cmd -Version 1.0.0
+   ```
+
+The script checks that `setup.php` and `plugin.xml` agree on the version, that everything is committed and pushed, and that the tag doesn't exist yet. It then:
+
+- builds `dist\glpi-magsec-<version>.tar.bz2` and `.zip`, each holding one `magsec` folder;
+- creates and pushes the tag `<version>`;
+- creates the GitHub release with both archives attached.
+
+Options: `-BuildOnly` only builds the archives, `-Draft` makes a draft release, and `-Notes "..."` sets the release notes (otherwise GitHub writes them from the commits). `tools\release.cmd` runs the script without changing PowerShell's execution policy; you can also run `.\tools\release.ps1` directly.
+
+The `docs`, `tools` and `plugin.xml` files are left out of the archives (see `.gitattributes`).
+
+## GLPI marketplace
+
+`plugin.xml` describes the plugin for the [GLPI plugin directory](https://plugins.glpi-project.org), which feeds the marketplace inside GLPI. To publish:
+
+1. Release a version as above, so the `.tar.bz2` named in `plugin.xml` exists.
+2. Submit the XML's raw URL on the plugin directory:
+   `https://raw.githubusercontent.com/magonyfur/GLPI_MagSec_Theme_Plugin/main/plugin.xml`
+
+The directory reads that file again from time to time, so later versions only need a new `<version>` entry and a release.
+
 ## How it works
 
 - `setup.php` registers the stylesheet and script with GLPI's `add_css` and `add_javascript` hooks, plus their anonymous-page versions for the login page. The settings reach the script through a `<meta name="magsec-config">` tag.
@@ -87,5 +120,7 @@ public/css/magsec.css     the theme
 public/css/magsec-cursor.css   optional paw cursor
 public/js/magsec.js       effects, Nova, per-user switch
 public/pics/              logo, favicon, paw and cursor art (SVG)
-docs/                     screenshots
+docs/                     screenshots and marketplace logo
+plugin.xml                marketplace description
+tools/release.ps1         Windows release script (tools/release.cmd runs it)
 ```
