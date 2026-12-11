@@ -1,0 +1,88 @@
+<root>
+   <name>MagSec Galaxy Theme</name>
+   <key>magsec</key>
+   <state>stable</state>
+   <logo>https://raw.githubusercontent.com/magonyfur/GLPI_MagSec_Theme_Plugin/main/docs/logo.png</logo>
+   <description>
+      <short>
+         <en>A galaxy and furry themed look for the whole of GLPI: a starry deep-space background, glass panels, paw prints and Nova the space fox.</en>
+         <fr>Un thème galaxie et « furry » pour tout GLPI : fond spatial étoilé, panneaux en verre, empreintes de pattes et Nova le renard de l'espace.</fr>
+      </short>
+      <long>
+         <en>
+MagSec Galaxy Theme restyles every page of GLPI, including the login page, without changing any GLPI file. Disabling the plugin brings back GLPI's own look.
+
+* Deep-space background with nebula glows, a twinkling starfield and shooting stars
+* Bright glass panels for forms and lists, so they stay easy to read
+* Galaxy side menu and top bar with violet-to-magenta highlights
+* Paw-print breadcrumbs, fox ears on the avatar, drifting paws and a paw burst on click
+* Nova the space fox, a mascot who shares GLPI tips (each user can hide her)
+* Themed login page with its own logo
+* Dark GLPI palettes get dark glass panels automatically
+* Settings page to switch each effect on or off, plus a per-user switch in the top bar
+* No animation for users whose system asks for reduced motion; plain output when printing
+
+Works with GLPI 10.0 and 11.0. No database tables: settings are stored in GLPI's configuration.
+         </en>
+         <fr>
+MagSec Galaxy Theme redessine toutes les pages de GLPI, y compris la page de connexion, sans modifier aucun fichier de GLPI. Désactiver le plugin rend à GLPI son apparence d'origine.
+
+* Fond spatial avec nébuleuses, étoiles scintillantes et étoiles filantes
+* Panneaux en verre clair pour les formulaires et les listes, qui restent lisibles
+* Menu latéral et barre supérieure aux couleurs de la galaxie
+* Empreintes de pattes dans le fil d'Ariane, oreilles de renard sur l'avatar, pattes qui flottent et qui apparaissent au clic
+* Nova, le renard de l'espace, une mascotte qui donne des astuces GLPI (chaque utilisateur peut la masquer)
+* Page de connexion thématique avec son propre logo
+* Les palettes sombres de GLPI reçoivent automatiquement des panneaux sombres
+* Page de configuration pour activer ou désactiver chaque effet, et un interrupteur par utilisateur dans la barre supérieure
+* Aucune animation si le système demande de réduire les animations ; impression sans effets
+
+Compatible avec GLPI 10.0 et 11.0. Aucune table en base : les réglages sont stockés dans la configuration de GLPI.
+         </fr>
+      </long>
+   </description>
+   <homepage>https://github.com/magonyfur/GLPI_MagSec_Theme_Plugin</homepage>
+   <download>https://github.com/magonyfur/GLPI_MagSec_Theme_Plugin/releases</download>
+   <issues>https://github.com/magonyfur/GLPI_MagSec_Theme_Plugin/issues</issues>
+   <readme>https://github.com/magonyfur/GLPI_MagSec_Theme_Plugin/blob/main/README.md</readme>
+   <authors>
+      <author>MagSec</author>
+   </authors>
+   <versions>
+      <version>
+         <num>1.0.0</num>
+         <compatibility>~11.0.0</compatibility>
+         <download_url>https://github.com/magonyfur/GLPI_MagSec_Theme_Plugin/releases/download/1.0.0/glpi-magsec-1.0.0.tar.bz2</download_url>
+      </version>
+      <version>
+         <num>1.0.0</num>
+         <compatibility>~10.0.0</compatibility>
+         <download_url>https://github.com/magonyfur/GLPI_MagSec_Theme_Plugin/releases/download/1.0.0/glpi-magsec-1.0.0.tar.bz2</download_url>
+      </version>
+   </versions>
+   <langs>
+      <lang>en_GB</lang>
+   </langs>
+   <license>GPL v3+</license>
+   <tags>
+      <en>
+         <tag>theme</tag>
+         <tag>appearance</tag>
+         <tag>galaxy</tag>
+         <tag>furry</tag>
+         <tag>mascot</tag>
+      </en>
+      <fr>
+         <tag>thème</tag>
+         <tag>apparence</tag>
+         <tag>galaxie</tag>
+         <tag>mascotte</tag>
+      </fr>
+   </tags>
+   <screenshots>
+      <screenshot>https://raw.githubusercontent.com/magonyfur/GLPI_MagSec_Theme_Plugin/main/docs/login.jpg</screenshot>
+      <screenshot>https://raw.githubusercontent.com/magonyfur/GLPI_MagSec_Theme_Plugin/main/docs/dashboard.jpg</screenshot>
+      <screenshot>https://raw.githubusercontent.com/magonyfur/GLPI_MagSec_Theme_Plugin/main/docs/tickets.jpg</screenshot>
+      <screenshot>https://raw.githubusercontent.com/magonyfur/GLPI_MagSec_Theme_Plugin/main/docs/dark-palette.jpg</screenshot>
+   </screenshots>
+</root>
