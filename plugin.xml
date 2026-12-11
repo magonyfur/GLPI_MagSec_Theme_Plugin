@@ -46,6 +46,7 @@ Compatible avec GLPI 10.0 et 11.0. Aucune table en base : les réglages sont sto
    <issues>https://github.com/magonyfur/GLPI_MagSec_Theme_Plugin/issues</issues>
    <readme>https://github.com/magonyfur/GLPI_MagSec_Theme_Plugin/blob/main/README.md</readme>
    <authors>
+      <author>Destiny_fur</author>
       <author>MagSec</author>
    </authors>
    <versions>
